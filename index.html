@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For You 🤍</title>
+
+    <style>
+        :root {
+            --bg-light: linear-gradient(135deg, #fdfbfb, #ebedee);
+            --card-light: #ffffff;
+            --text-light: #444;
+            --subtext-light: #666;
+
+            --bg-dark: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            --card-dark: #1e2933;
+            --text-dark: #e6e6e6;
+            --subtext-dark: #cfcfcf;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.5s ease;
+        }
+
+        body.dark {
+            background: var(--bg-dark);
+        }
+
+        .card {
+            background: var(--card-light);
+            max-width: 430px;
+            width: 90%;
+            padding: 32px 26px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: fadeIn 1.5s ease;
+            transition: background 0.5s ease, color 0.5s ease;
+        }
+
+        body.dark .card {
+            background: var(--card-dark);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        h1 {
+            font-size: 22px;
+            color: var(--text-light);
+            margin-bottom: 14px;
+            transition: color 0.5s ease;
+        }
+
+        body.dark h1 {
+            color: var(--text-dark);
+        }
+
+        .message {
+            font-size: 16px;
+            color: var(--subtext-light);
+            line-height: 1.8;
+            transition: color 0.5s ease;
+        }
+
+        body.dark .message {
+            color: var(--subtext-dark);
+        }
+
+        .footer {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #999;
+            transition: color 0.5s ease;
+        }
+
+        body.dark .footer {
+            color: #b5b5b5;
+        }
+
+        .toggle {
+            margin-top: 22px;
+            font-size: 14px;
+            cursor: pointer;
+            color: #888;
+            user-select: none;
+            transition: color 0.3s ease;
+        }
+
+        .toggle:hover {
+            color: #555;
+        }
+
+        body.dark .toggle:hover {
+            color: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+
+        <img src="img1.jpg" alt="You" class="photo">
+
+        <h1>Hey Gungun Ji 🤍</h1>
+
+        <p class="message">
+            Aap tension na lijiye, mam.  
+            Main kaafi achhe se samajh sakta hoon ye sab — after all,
+            lagbhag sabhi is phase se deal kar rahe hain.  
+            <br><br>
+            Lekin aapke jeevan mein aur bhi alag-alag challenges rahe hain,
+            aur phir bhi aap yahan tak pahunchi hain.  
+            <br><br>
+            Bas itna kehna tha ki mujhe poora bharosa hai —
+            aap kar lengi, sab ho jayega.  
+            <br><br>
+            Bas haarna nahi hai, <strong>Gungun Ji</strong> 😂  
+            <br>
+            Baaki… main hoon hi aapke saath 😎
+        </p>
+
+        <div class="footer">
+            Always with you 🌷
+        </div>
+
+        <div class="toggle" onclick="toggleMode()">
+            🌙 Toggle Night Mode
+        </div>
+
+    </div>
+
+    <script>
+        function toggleMode() {
+            document.body.classList.toggle("dark");
+        }
+    </script>
+
+</body>
+</html>
